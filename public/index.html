@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html><head><meta charset='UTF-8'><title>Product Catalog</title></head>
+<body><h1>Product Catalog</h1><button onclick="loadProducts()">Load All Products</button>
+<div id="product-container"></div>
+<script>
+function loadProducts(){
+fetch('/products').then(r=>r.json()).then(data=>{
+document.getElementById('product-container').innerHTML =
+data.map(p=>`<div><h3>${p.name}</h3><p>${p.category}</p><p>${p.price}</p><p>${p.inStock}</p></div>`).join('');
+});
+}
+</script>
+</body></html>
